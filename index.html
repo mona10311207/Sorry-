@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mona ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* প্রারম্ভিক বার্তা */
+        #intro {
+            text-align: center;
+            font-size: 1.8rem;
+            animation: fadeOut 0.5s forwards 4s;
+            z-index: 10;
+        }
+
+        #love-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+
+        .love-text {
+            position: absolute;
+            white-space: nowrap;
+            opacity: 0;
+            font-weight: bold;
+            /* পপ-আপ এবং উপরে ওঠার ক্রমাগত গতি */
+            animation: popAndMove 7s linear forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes popAndMove {
+            0% { 
+                transform: scale(0) translateY(50px); 
+                opacity: 0; 
+            }
+            10% { 
+                transform: scale(1.1) translateY(0px); 
+                opacity: 1; 
+            }
+            90% {
+                opacity: 1;
+            }
+            100% { 
+                transform: scale(1) translateY(-350px); /* দীর্ঘ সময় ধরে উপরে ওঠা */
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        🗣️: My Dear Medam Ji..!!! <br>
+        <<<< 😌❤️🎀✨>>>>
+    </div>
+
+    <div id="love-container"></div>
+
+    <script>
+        const container = document.getElementById('love-container');
+        
+        const phrases = [
+            "I love you, Mona ❤️", "I like you, Mona 😊", "I miss you, Mona 😔", "I care for you, Mona 💖",
+            "I need you, Mona 🫶", "I think about you, Mona 💭", "I want you, Mona 💘", "I feel for you, Mona 💓",
+            "I trust you, Mona 🤍", "I adore you, Mona ✨", "You are special to me, Mona 🌸", "You mean a lot to me, Mona 💝",
+            "You are my happiness, Mona 😊", "You are my peace, Mona 🍃", "You are my dream, Mona 🌙",
+            "My heart belongs to you, Mona ❤️", "My thoughts are full of you, Mona 💭", "My feelings are true for you, Mona 💞",
+            "My smile starts with you, Mona 😊", "My world is you, Mona 🌍", "I can’t forget you, Mona 😢",
+            "I can’t stop loving you, Mona ❤️", "I can’t stop missing you, Mona 💔", "I can’t imagine life without you, Mona 🌧️",
+            "I can’t stay away from you, Mona 🫶", "Every moment I miss you, Mona ⏳", "Every heartbeat says your name, Mona 💓",
+            "Every day I choose you, Mona 🌸", "Every smile is for you, Mona 😊", "Every prayer is for you, Mona 🤲",
+            "You are always in my heart, Mona ❤️", "You are always on my mind, Mona 💭", "You are my forever, Mona 💍",
+            "You are my only wish, Mona 🌠", "You are my reason to smile, Mona 😊", "Loving you feels right, Mona 💖",
+            "Missing you hurts, Mona 😔", "Thinking of you feels good, Mona ✨", "Being with you feels safe, Mona 🤍",
+            "Waiting for you feels endless, Mona ⏳", "I will wait for you, Mona 🫶", "I will always love you, Mona ❤️",
+            "I will never leave you, Mona 🤍", "I will stand by you, Mona 💪", "I will choose you again, Mona 🌸",
+            "You are my heart, Mona 💓", "You are my soul, Mona ✨", "You are my love, Mona ❤️",
+            "You are my life, Mona 🌹", "You are everything to me, Mona 💖"
+        ];
+
+        // ইনফিটিন লুপ ফাংশন
+        function startInfiniteLove() {
+            setInterval(() => {
+                createLoveText();
+            }, 200); // প্রতি ২০০ মিলিসেকেন্ডে একটি নতুন মেসেজ আসবে
+        }
+
+        setTimeout(() => {
+            startInfiniteLove();
+        }, 4000);
+
+        function createLoveText() {
+            const span = document.createElement('span');
+            span.className = 'love-text';
+            // র‍্যান্ডম মেসেজ নির্বাচন
+            span.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+
+            // ভিডিওর মতো র‍্যান্ডম পজিশন
+            const x = Math.random() * 80; 
+            const y = 75 + (Math.random() * 20); 
+
+            // ফন্ট সাইজ ছোট-বড় হওয়া
+            const size = Math.random() * (24 - 14) + 14; 
+
+            span.style.left = x + '%';
+            span.style.top = y + '%';
+            span.style.fontSize = size + 'px';
+            
+            const colors = ['#ffffff', '#ffccd5', '#fff0f3', '#ffb3c1', '#f8edeb'];
+            span.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            container.appendChild(span);
+
+            // ৭ সেকেন্ড পর মেমোরি থেকে মুছে ফেলা (যাতে ব্রাউজার হ্যাং না হয়)
+            setTimeout(() => {
+                span.remove();
+            }, 7000);
+        }
+    </script>
+</body>
+</html>
+
